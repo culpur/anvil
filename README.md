@@ -402,6 +402,18 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 
 
 
+### v2.2.31 &mdash; September 3, 2026
+
+**Your Team Has a Voice in the Room.**
+
+- &#10003; **Org chat, end to end encrypted** &mdash; every organization gets a room; real Matrix, encrypted in the browser and decrypted in the browser, with the server storing only ciphertext
+- &#10003; **Your Anvil is in the room** &mdash; address it by name and it answers, with a persona you control; when it stays quiet it records why, and the reason never contains your message
+- &#10003; **Devices you can see and revoke** &mdash; each browser is a named device, and returning to one reuses it instead of minting a new identity every visit
+- &#10003; **One binary** &mdash; the daemon that runs your sessions now lives inside the `anvil` binary you already download; nothing extra to fetch, and no install where the background service silently lacked the chat subsystem
+- &#10003; **Four-screen setup** &mdash; the first-run wizard asks the questions that matter: permission mode at the door with the tradeoff stated plainly, language driving the whole wizard, and one curated model catalogue instead of four that disagreed
+- &#10003; **Plan mode enforced** &mdash; eight tools that could write while plan mode was on now go through the gate, each proven by deliberately breaking it
+- &#10003; **Wider secret screening** &mdash; JSON-shaped credentials were invisible to screening, and a file dropped into the conversation was never screened at all; both are caught now, as are inbound chat messages
+
 ### v2.2.30 &mdash; August 19, 2026
 
 **Ask More Than One.**
