@@ -184,6 +184,24 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 ---
 
+## What's new in v2.2.31 &mdash; Your Team Has a Voice in the Room
+
+**v2.2.30 let a team share one Anvil. v2.2.31 gives that team a room &mdash; and puts your Anvil in it as someone you can talk to by name.**
+
+**A room of your own, and the server cannot read it.** Every organization gets one. It is real Matrix, and it is encrypted on your device: messages are encrypted in the browser and decrypted in the browser, and the server stores ciphertext and refuses plaintext into an encrypted room. Each browser you use is a named device you can see and revoke, and coming back to a browser reuses its device instead of minting a new identity on every visit. The roster shows who is actually there, drawn from the org membership rather than guessed.
+
+**Your Anvil is in the room, and it answers to its name.** The bot is not a notification feed. Say "Maverick" &mdash; or whatever you called your instance &mdash; and it replies. Its persona lives with your instance and you can edit it; new instances start from a sensible default. And when it stays quiet, it says why: not addressed, no persona configured, or its own message echoing back. The reason is recorded, and it never contains the text of your message.
+
+**One binary, still.** The daemon that runs your sessions now lives inside the `anvil` binary you already download. Nothing extra to fetch, no second asset, no change to `brew install`. This closes a real gap rather than tidying one: on some installs the background service was running a binary that did not contain the chat subsystem at all, so the bot could never start &mdash; and every log line still looked healthy. A subsystem that never starts never complains.
+
+**Setup that asks the questions that matter.** The first-run wizard is four screens now. Permission mode is asked at the door, with the security tradeoff stated plainly, instead of being assumed on your behalf. The language you choose drives the whole wizard rather than one screen of it. The model catalogue is one curated list instead of four lists that disagreed with each other. And `anvil pair` exists &mdash; the command the connected-setup screen had been telling people to run.
+
+**Security that was checked by breaking it.** Plan mode is enforced: eight tools that could still write while plan mode was on now go through the gate, each one proven by deliberately breaking it and watching the gate catch it. Secret screening sees more shapes &mdash; JSON-shaped credentials were invisible to it, and a file dropped into the conversation was never screened at all, so a dropped `.env` went to the provider verbatim. Inbound chat messages are screened on the same boundary as everything else. And `anvil init` no longer scaffolds a full-access default.
+
+**Known limits, stated plainly.** Direct messages and sub-rooms are not in this release &mdash; org rooms only. The bot participates in the org room; it is not yet addressable from the TUI with `/chat`. FIPS builds ship without org chat by design.
+
+---
+
 ## What's new in v2.2.30 &mdash; Ask More Than One
 
 **v2.2.30 stops treating one model's answer as the answer &mdash; and stops treating "the session" as the thing that acted.**
