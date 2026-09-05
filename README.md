@@ -9,7 +9,7 @@
 [![Version](https://img.shields.io/badge/version-2.2.32-0FBCFF?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
 [![Platform](https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows%20%7C%20BSD-lightgrey?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
 [![35 AI Providers](https://img.shields.io/badge/35%20AI%20Providers-00D084?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
-[![138 Commands](https://img.shields.io/badge/138%20Commands-c77dff?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
+[![143 Commands](https://img.shields.io/badge/143%20Commands-c77dff?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
 [![License](https://img.shields.io/badge/proprietary-1e293b?style=for-the-badge&labelColor=0a0f1e)](LICENSE)
 
 **Ask more than one model. Watch what it spends. Let it use secrets it never sees.**<br>
@@ -26,7 +26,7 @@
 
 Anvil is a terminal-native AI workbench that treats **models as interchangeable parts you own**, not as a service you rent.
 
-Most assistants give you one model behind one vendor's pipe. Anvil gives you **35 providers**, a **138-command** surface, and the machinery to make several models argue with each other, to price every turn before you spend it, and to hand a credential to a tool without ever showing it to the model.
+Most assistants give you one model behind one vendor's pipe. Anvil gives you **35 providers**, a **143-command** surface, and the machinery to make several models argue with each other, to price every turn before you spend it, and to hand a credential to a tool without ever showing it to the model.
 
 It runs as a single binary on **seven platforms**, needs no account, and sends no telemetry. Point it at cloud APIs with your own keys, or at a local Ollama and never leave the machine.
 
@@ -184,25 +184,41 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 ---
 
+## What's new in v2.2.32 &mdash; Bots and Teams: Your Anvil Has a Crew
+
+**v2.2.31 put your Anvil in the room. v2.2.32 lets it act &mdash; and gives it a team.**
+
+**Orders, within a ceiling.** `do &hellip;` in the room is an order. The bot answers "on it", runs the task as a real session with real tools, and posts the result back. Every task carries who asked, which workspace, and a ceiling the host enforces; a run that reaches a tool its ceiling refuses stops, files a request, and waits for a decision instead of guessing.
+
+**A team of bots.** The instance is the orchestrator. Its bots &mdash; each with a name, a role, a squad, a model, a ceiling and its own chat identity &mdash; do the work and post their results as themselves. `do as reviewer: &hellip;` assigns by name; a plain order lets the orchestrator pick a squad. Bots hand work to each other (`HANDOFF docs: why`), the orchestrator reports when a chain ends, and lendable bots serve other instances in your organisation.
+
+**Managed from three doors.** `/bot` in the terminal and the viewers, `bot:` verbs in the room, and the Team panel on the instance card all read and write the same team files on the host. The Team board shows what every bot is doing and for whom.
+
+**Approvals by policy.** Order ceiling, who may decide, auto-approve for operators inside the workspace, per-path rules, and one-time decisions from the room &mdash; every policy decision audited with the rule that made it.
+
+**Templates, routines, honesty.** Create a bot from an installed agent or squad member with safe upgrades; `@bot run <name>` kicks a routine and its output lands in the room; a room reply shaped like tool output from a tool-less turn is replaced by a plain refusal. 143 commands.
+
+*A bot admits its orchestrator only on a verified device; borrowing a bot across instances needs both attached to the same organisation.*
+
 ## What's new in v2.2.31 &mdash; Your Team Has a Voice in the Room
 
 **v2.2.30 let a team share one Anvil. v2.2.31 gives that team a room &mdash; and puts your Anvil in it as someone you can talk to by name.**
 
-**A room of your own, and the server cannot read it.** Every organization gets one. It is real Matrix, and it is encrypted on your device: messages are encrypted in the browser and decrypted in the browser, and the server stores ciphertext and refuses plaintext into an encrypted room. Each browser you use is a named device you can see and revoke, and coming back to a browser reuses its device instead of minting a new identity on every visit. The roster shows who is actually there, drawn from the org membership rather than guessed.
+**Org chat, end to end encrypted.** Every organization gets a room. It is real Matrix, encrypted in your browser and decrypted in your browser; the server stores ciphertext and refuses plaintext into an encrypted room. Each browser is a named device you can see and revoke, and returning to one reuses its device instead of minting a new one every visit. The roster shows who is actually there, drawn from org membership rather than guessed.
 
-**Your Anvil is in the room, and it answers to its name.** The bot is not a notification feed. Say "Maverick" &mdash; or whatever you called your instance &mdash; and it replies. Its persona lives with your instance and you can edit it; new instances start from a sensible default. And when it stays quiet, it says why: not addressed, no persona configured, or its own message echoing back. The reason is recorded, and it never contains the text of your message.
+**Your Anvil is in the room.** Address it by name &mdash; "Maverick", or whatever your instance is called &mdash; and it answers. Its persona lives with your instance and can be edited; new instances start from a sensible default. When it stays quiet it says why: not addressed, no persona configured, or its own message echoing back. The reason is recorded and never contains the text of your message.
 
-**One binary, still.** The daemon that runs your sessions now lives inside the `anvil` binary you already download. Nothing extra to fetch, no second asset, no change to `brew install`. This closes a real gap rather than tidying one: on some installs the background service was running a binary that did not contain the chat subsystem at all, so the bot could never start &mdash; and every log line still looked healthy. A subsystem that never starts never complains.
+**One binary, still.** The daemon that runs your sessions now lives inside the `anvil` binary you already download. Nothing extra to fetch, no change to `brew install` &mdash; the background service and the CLI are one file reached under two names. This closes a real gap: on some installs the background service was running a binary that did not contain the chat subsystem at all, so the bot could never start, and every log line still looked healthy.
 
-**Setup that asks the questions that matter.** The first-run wizard is four screens now. Permission mode is asked at the door, with the security tradeoff stated plainly, instead of being assumed on your behalf. The language you choose drives the whole wizard rather than one screen of it. The model catalogue is one curated list instead of four lists that disagreed with each other. And `anvil pair` exists &mdash; the command the connected-setup screen had been telling people to run.
+**Setup, shortened.** The first-run wizard is four screens. Permission mode is asked at the door with the tradeoff stated plainly instead of assumed, `anvil pair` exists (the command the connected-setup screen had been telling people to run), language drives the whole wizard, and the model catalogue is one curated list rather than four that disagreed.
 
-**Security that was checked by breaking it.** Plan mode is enforced: eight tools that could still write while plan mode was on now go through the gate, each one proven by deliberately breaking it and watching the gate catch it. Secret screening sees more shapes &mdash; JSON-shaped credentials were invisible to it, and a file dropped into the conversation was never screened at all, so a dropped `.env` went to the provider verbatim. Inbound chat messages are screened on the same boundary as everything else. And `anvil init` no longer scaffolds a full-access default.
+**Security.** Plan mode is enforced &mdash; eight tools now go through the gate, proven by deliberately breaking each one. Pasted and dropped secrets are caught in more shapes: JSON-shaped credentials were invisible to screening, and dropping a file into the conversation was never screened at all. Inbound chat messages are screened on the same boundary as everything else. `anvil init` no longer scaffolds a full-access default.
 
-**Known limits, stated plainly.** Direct messages and sub-rooms are not in this release &mdash; org rooms only. The bot participates in the org room; it is not yet addressable from the TUI with `/chat`. FIPS builds ship without org chat by design.
+*Direct messages and sub-rooms are not in this release &mdash; org rooms only. The bot is not yet addressable from the TUI with `/chat`. FIPS builds ship without org chat by design.*
 
 ---
 
-## What's new in v2.2.30 &mdash; Ask More Than One
+## v2.2.30 &mdash; Ask More Than One
 
 **v2.2.30 stops treating one model's answer as the answer &mdash; and stops treating "the session" as the thing that acted.**
 
@@ -222,7 +238,7 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 **Use a secret without seeing it.** Credentials pasted into a session are detected, moved into the vault, and replaced with a handle the host resolves only when a tool actually runs &mdash; so Anvil can use a secret it never reads.
 
-The command registry is now **138 commands**, all discoverable and runnable from the web and mobile viewers, not just the terminal.
+The command registry is now **143 commands**, all discoverable and runnable from the web and mobile viewers, not just the terminal.
 
 ## What's new in v2.2.28 &mdash; The Vivid Viewer
 
@@ -374,7 +390,7 @@ anvil                               # Start interactive session
 
 ## Also in the box
 
-**138 slash commands** (including the `/cursor` command tree and `/memory clean` / `/cursor stream` / `anvil agents` cross-session monitor). **35 AI providers.** 45 built-in tools. MCP integration. Per-tab parallel inference. SSH tabs. Tool-call cards with Ctrl+O expand. Multi-tab sessions. Git integration. Code productivity dashboard. Session history search. 37-widget configurable status line with 16 presets. Vim keybindings. Focus view. File sandbox with permission modes. 7-language i18n. AnvilHub marketplace for skills, plugins, agents, and themes. Web UI with full configuration parity. First-run setup wizard. CC&rarr;Anvil migration (`anvil import claude-code`). anvil(1) manpage. All of it optional. None of it required.
+**143 slash commands** (including the `/cursor` command tree and `/memory clean` / `/cursor stream` / `anvil agents` cross-session monitor). **35 AI providers.** 45 built-in tools. MCP integration. Per-tab parallel inference. SSH tabs. Tool-call cards with Ctrl+O expand. Multi-tab sessions. Git integration. Code productivity dashboard. Session history search. 37-widget configurable status line with 16 presets. Vim keybindings. Focus view. File sandbox with permission modes. 7-language i18n. AnvilHub marketplace for skills, plugins, agents, and themes. Web UI with full configuration parity. First-run setup wizard. CC&rarr;Anvil migration (`anvil import claude-code`). anvil(1) manpage. All of it optional. None of it required.
 
 Feature list is in [the changelog below](#changelog) and [anvilhub.culpur.net/about](https://anvilhub.culpur.net/about). The feature list isn't the story. The freedom is.
 
@@ -402,6 +418,17 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 
 
 
+### v2.2.32 &mdash; September 5, 2026
+
+**Bots and Teams: Your Anvil Has a Crew.**
+
+- &#10003; **Orders within a ceiling** &mdash; `do &hellip;` in the room runs a real session on the host and posts the result back; every task carries who asked, the workspace and a ceiling the host enforces, and a refused tool parks the run for a one-time approval instead of guessing.
+- &#10003; **A team of bots with their own identities** &mdash; the instance orchestrates; bots have a name, role, squad, model, ceiling and a Matrix identity minted by AnvilHub; they hear only their orchestrator and post results as themselves.
+- &#10003; **Assignment and hand-offs** &mdash; `do as <bot>:`, `ask <bot> to`, `/fleet &hellip; as <bot>`, routine `bot =`; bots hand work to siblings and the orchestrator reports the end of a chain; lendable bots serve other instances in the org.
+- &#10003; **Managed from chat, terminal and card** &mdash; `bot:` verbs with hub-decided authority, `/bot`, the instance card's Team editor, the Team board per instance and per organisation.
+- &#10003; **Approval policy** &mdash; order ceiling, deciders, auto-approve, per-path rules, chat decisions; every policy decision audited.
+- &#10003; **Templates and routines** &mdash; bots from installed agents and squad bundles with safe upgrades; `@bot run <name>` from the room; results land in the room without terminal noise. 143 commands.
+
 ### v2.2.31 &mdash; September 3, 2026
 
 **Your Team Has a Voice in the Room.**
@@ -424,7 +451,7 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 - &#10003; **Priced turns** &mdash; every turn priced against a live pricing registry and booked per seat; an unpriced turn reports its total as unknown, never as $0
 - &#10003; **Budget cap that refuses first** &mdash; the cap is enforced *before* the provider call, not reported after the spend
 - &#10003; **Use a secret without seeing it** &mdash; pasted credentials are detected, vaulted, and replaced with a handle the host resolves only at tool-run time; a loan supplies the label, never the value
-- &#10003; **138 commands** &mdash; the full registry is discoverable and runnable from the web and mobile viewers, not only the terminal
+- &#10003; **143 commands** &mdash; the full registry is discoverable and runnable from the web and mobile viewers, not only the terminal
 
 ### v2.2.29 &mdash; July 25, 2026
 
@@ -735,7 +762,7 @@ v2.2.14 was tagged internally but never published as binaries due to a release-p
 
 - &#10003; `install.sh` (macOS/Linux) and `install.ps1` (Windows) with SHA256 verification from anvilhub.culpur.net with GitHub fallback &mdash; aborts on dual failure, no unverified binary ever lands
 - &#10003; `anvil upgrade`, `anvil --check`, `anvil --setup`, `anvil --uninstall` &mdash; full lifecycle from the binary itself
-- &#10003; Shell completions for bash, zsh, fish, and PowerShell &mdash; all 138 slash commands, subcommands, flags, provider and model names
+- &#10003; Shell completions for bash, zsh, fish, and PowerShell &mdash; all 143 slash commands, subcommands, flags, provider and model names
 - &#10003; First-run wizard: curated Ollama model menu &mdash; Llama 3.x, Qwen 3 / 2.5-Coder, Mistral Nemo, Gemma 3, Phi 4, Code Llama, Codestral, per-model confirmation
 - &#10003; TUI scrollback + text selection via Shift-drag pass-through to the terminal emulator
 - &#10003; Windows: correct `HOME` / `PATH` / `PATHEXT` handling, `.exe` on respawn, cmd.exe-aware install detection
