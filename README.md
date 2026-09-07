@@ -184,6 +184,24 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 ---
 
+## What's new in v2.2.33 &mdash; Canvas, Projects and the Vault: See What Your Crew Did
+
+**v2.2.32 gave your Anvil a crew. v2.2.33 lets you see what the crew did &mdash; point at what should change, keep its secrets where they belong, and schedule the whole thing.**
+
+**Every run records what it changed.** A run snapshots its workspace before it starts and records what it added, changed, deleted or renamed, with line counts. The room line says "&mdash; 1 file, +3", the Team board shows the badge, and the change opens file by file in the viewer. Large repositories are fine: a git work tree is only stat'ed, content is read for files that were dirty or that changed, and a clean file's before-side comes from git. Tokens, booked price and wall time travel with every result, and the new **Runs** page on the instance and the org lists every run &mdash; orders, routines, reviews, Canvas edits &mdash; with who asked, who approved, what changed and what it cost, with CSV export and an audit drawer.
+
+**Projects: your files and your git, through the relay.** The viewer's Files tab browses the instance's workspace, each bot's workspace, named workspaces and any repository the host can fetch &mdash; private repositories included, with the host's own credentials. Tree, file with highlighting, diffs (worktree vs HEAD, commit vs commit, unified or side by side), the commit list. Open a run's changeset, comment on a line, and **Send to bot**: the bot that made the change gets a follow-up order and its reply is the next version. Nothing is read by AnvilHub &mdash; every byte comes from the host over the relay, screened and capped, and the daemon's own state directory is never served.
+
+**Canvas: publish, point, step back, preview.** A run publishes a page, document, diagram or component with `publish_artifact`; the host renders and sanitises it and AnvilHub keeps every version. Draw a region on the artifact and write what should change: the order carries the region, the nearest elements and the files, goes to the bot that published it, and the next version appears with its changeset. **Compare** any two versions with a divider and an opacity slider; **Step back** restores any version from the snapshot the host keeps at publish time. **Live preview** runs the app in the workspace on the host (Vite, Next, Expo web, or static files) in a phone, tablet or desktop frame through the relay &mdash; nothing exposed on the host's network, the tunnel is your session, idle-closed.
+
+**Credentials: in your vault, never on the hub.** Add a credential on the instance card and it is sealed in your browser to the instance's own key before it leaves; AnvilHub keeps the name, the kind and a fingerprint, and forgets the sealed blob the moment the host acknowledges it. The host unseals, checks the fingerprint and banks the value in its secure store. Runs use it as `{{vault:NAME}}`, resolved inside tool arguments and exported to the shell, never written into files. Scope a credential to bots or routines and a bot outside the scope gets the same refusal as a missing entry.
+
+**Routines join the team.** A routine now runs as a fleet task: it appears on the Team board with a &#9200; badge, can hand off, and answers its own permission prompts &mdash; the owner's schedule is the approval, while chat orders still park for a person. Manage routines from the card, from chat (`bot: routines`, `bot: schedule reviewer every day at 09:00: &hellip;`, `bot: run <name>`) or the TUI. **The release is a chain**: a built-in `release` routine kicks off sbom &rarr; build &rarr; verify &rarr; **approval** &rarr; publish &rarr; surfaces, each step a bot with only the commands it needs, each handing to the next on its own. The publish step is on the policy's **never automatic** list &mdash; no rule and no schedule can grant it, only a person.
+
+**Team bundles.** Publish your team as a bundle: bots with prompts, routines, and the credentials it needs by name only &mdash; a value anywhere in a bundle is refused by the registry. Install a bundle with a dry-run plan first; missing credentials appear as **wanted** rows ready to add. 143 commands.
+
+*The hub never holds a secret it can open. Rendered artifacts are sanitised on the host and again on the hub; the preview tunnel binds to the loopback only and admits a granted identity only.*
+
 ## What's new in v2.2.32 &mdash; Bots and Teams: Your Anvil Has a Crew
 
 **v2.2.31 put your Anvil in the room. v2.2.32 lets it act &mdash; and gives it a team.**
@@ -417,6 +435,21 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 
 
 
+
+### v2.2.33 &mdash; September 6, 2026
+
+**Canvas, Projects and the Vault: See What Your Crew Did.**
+
+- &#10003; **Changesets on every run** &mdash; a run snapshots its workspace and records what it added, changed, deleted or renamed with line counts; the room line, the Team board badge and the viewer all show it, and a git work tree is stat'ed rather than read so large repositories still record a one-line edit.
+- &#10003; **Runs timeline with cost** &mdash; tokens, booked price and wall time travel with every result; the Runs page on the instance and the org lists orders, routines, reviews and Canvas edits with who asked, who approved, what changed and what it cost, with CSV export and an audit drawer.
+- &#10003; **Projects through the relay** &mdash; the viewer's Files tab browses instance, bot and named workspaces and any repository the host can fetch, with tree, highlighting, worktree/commit diffs and the commit list; review a run's changeset, comment on a line and send it back to the bot that made the change. Nothing is read by AnvilHub and the daemon's state directory is never served.
+- &#10003; **Canvas** &mdash; `publish_artifact` renders and sanitises on the host and AnvilHub keeps every version; edit by drawing a region and saying what should change, compare two versions with a divider and opacity slider, and step back to any version from the host's own snapshot.
+- &#10003; **Live preview** &mdash; run the workspace app (Vite, Next, Expo web, static) in a phone, tablet or desktop frame through the relay; loopback only, admits a granted identity only, idle-closed.
+- &#10003; **Credentials in the vault** &mdash; sealed in the browser to the instance's key, the hub keeps only name, kind and fingerprint and forgets the blob on acknowledgement; the host banks the value and runs use `{{vault:NAME}}`, scopable to bots or routines and never written into files.
+- &#10003; **Routines as fleet tasks** &mdash; routines run on the Team board with a &#9200; badge, hand off, and answer their own prompts from the owner's schedule; managed from the card, chat verbs and the TUI.
+- &#10003; **The release is a chain** &mdash; a built-in `release` routine runs sbom &rarr; build &rarr; verify &rarr; approval &rarr; publish &rarr; surfaces, each step a bot with only the commands it needs; the publish step is never automatic and only a person can grant it.
+- &#10003; **Team bundles** &mdash; publish a team as a bundle with bots, routines and credentials by name only; a value anywhere in a bundle is refused by the registry, and installing shows a dry-run plan with wanted credentials.
+- &#10003; **Fixed** &mdash; a run with no workspace no longer executes in the daemon's state directory; daemon-hosted sessions resolve relative paths in the session's own directory; a one-shot run is no longer reported done at its first sentence; cross-signing pins the orchestrator with a real key query, `anvild identity check-device-keys` names a server/store mismatch and `repair-device-keys` fixes it without a reset; a second daemon on the same home can no longer start. 143 commands.
 
 ### v2.2.32 &mdash; September 5, 2026
 
