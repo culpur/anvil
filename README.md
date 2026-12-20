@@ -8,12 +8,12 @@
 
 [![Version](https://img.shields.io/badge/version-2.3.0-0FBCFF?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
 [![Platform](https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows%20%7C%20BSD-lightgrey?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
-[![35 AI Providers](https://img.shields.io/badge/35%20AI%20Providers-00D084?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
-[![143 Commands](https://img.shields.io/badge/143%20Commands-c77dff?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
+[![36 AI Providers](https://img.shields.io/badge/36%20AI%20Providers-00D084?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
+[![201 Commands](https://img.shields.io/badge/201%20Commands-c77dff?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
 [![License](https://img.shields.io/badge/proprietary-1e293b?style=for-the-badge&labelColor=0a0f1e)](LICENSE)
 
 **Ask more than one model. Watch what it spends. Let it use secrets it never sees.**<br>
-**Your models, your credentials, your machine — one binary, no account, no telemetry.**
+**Your models, your credentials, your machine — one binary, no account, never your prompts or files.**
 
 [**Download**](https://github.com/culpur/anvil/releases/latest) &bull; [**AnvilHub**](https://anvilhub.culpur.net) &bull; [**Changelog**](#changelog) &bull; [**Product Page**](https://culpur.net/anvil/)
 
@@ -26,9 +26,9 @@
 
 Anvil is a terminal-native AI workbench that treats **models as interchangeable parts you own**, not as a service you rent.
 
-Most assistants give you one model behind one vendor's pipe. Anvil gives you **35 providers**, a **143-command** surface, and the machinery to make several models argue with each other, to price every turn before you spend it, and to hand a credential to a tool without ever showing it to the model.
+Most assistants give you one model behind one vendor's pipe. Anvil gives you **36 providers**, **558 built-in tools**, **763 built-in skills**, a **201-command** surface, and the machinery to make several models argue with each other, to price every turn before you spend it, and to hand a credential to a tool without ever showing it to the model.
 
-It runs as a single binary on **seven platforms**, needs no account, and sends no telemetry. Point it at cloud APIs with your own keys, or at a local Ollama and never leave the machine.
+It runs as a single binary on **seven platforms**, needs no account, and never sends your prompts, files or secrets anywhere you did not point it. Once a day it sends Culpur a small usage summary (counts and ranges only, under a rotating random id); `/telemetry vendor show` prints the next one and `/telemetry vendor off` stops it. Point it at cloud APIs with your own keys, or at a local Ollama and never leave the machine.
 
 ---
 
@@ -154,7 +154,7 @@ indistinguishable from one that quietly lost half the fleet.
 - **Developers who don't trust one model** — and want a second and third opinion on the answer that matters, with the disagreement shown rather than averaged away
 - **Anyone paying for tokens** — who wants the cap enforced *before* the call and an honest "unknown" instead of a fake `$0`
 - **Consultants and contractors** juggling client credentials, who need isolation between projects and a vault the assistant can use but never read
-- **Privacy-conscious and air-gapped users** — no account, no telemetry, local Ollama, and a binary that works with the network off
+- **Privacy-conscious and air-gapped users** — no account, usage summaries off with one command, local Ollama, and a binary that works with the network off
 - **Teams** who need actions attributed to a person, roles that actually restrict, and a shared session that doesn't mean shared credentials
 - **Regulated environments** — a separate FIPS build exists with its own, deliberately narrower capability set
 
@@ -184,6 +184,24 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 ---
 
+## What's new in v2.3.0 &mdash; Anvil 2.3: Atlas, your AI Workbench, mapped
+
+**The Tool Atlas.** Anvil now ships **558 built-in tools** (up from 52), each in one of fifteen domains &mdash; security and privacy, finance and legal, engineering and DevOps, data and science, media, 3D printing, electronics, mail and chat, OSINT, documents and more. Before each turn Anvil adds a plain-words routing hint so the model reaches for the right tool instead of improvising with the shell. Every tool action carries its own read-only or write tier, so reads never ask and writes follow your permission mode, and a tool that needs setup says what to configure instead of failing.
+
+**763 built-in skills, formatted for where you read them.** Up from 10, across software, web, 3D printing, electronics, video and audio, finance, legal, public sector, teaching, logistics and small business. Each skill shapes its output for chat, coding or Compose, and tool results arrive as consistent cards on every surface &mdash; the terminal included, with pictures in kitty, iTerm2 and sixel terminals.
+
+**Provider sync.** Set a provider up once and every Anvil connected to your AnvilHub account picks it up, end to end encrypted: AnvilHub relays ciphertext it cannot read. Sign-in tokens never sync. `anvild sync on|off`, `exclude|include`.
+
+**Anvil for Chrome 0.5.1 with in-tab chat.** Every tab Anvil works in shows its reply and an input box; an "Anvil is working here" frame, its own cursor and a Stop button keep you in charge, and it never takes over a tab you did not give it.
+
+**OSINT engine and dossiers.** `/osint run` turns one sentence into a whole public-source investigation and a designed, print-ready dossier, with an ethics gate and cases sealed at rest.
+
+**One recovery key, encrypted daily backups.** Every vault gets a 24-word recovery key; daily backups are sealed to it, and `anvil restore <file>` brings your Anvil back on a new machine with nothing else.
+
+**Hosted Anvils (invite-only early access).** The same Anvil, run by us, encrypted so we cannot read it, locked after any restart until you unlock it, and moved to another node with nothing lost if its node stops. The private inference link to your own model server is built in and is switched on during early access.
+
+**Parity everywhere.** The terminal, the AnvilHub web app, the viewers and the menu-bar manager (now on Linux, the BSDs and Windows too) do the same things; the only difference is who you are. Full notes: [the v2.3.0 release](https://github.com/culpur/anvil/releases/tag/v2.3.0).
+
 ## What's new in v2.2.33 &mdash; Canvas, Projects and the Vault: See What Your Crew Did
 
 **v2.2.32 gave your Anvil a crew. v2.2.33 lets you see what the crew did &mdash; point at what should change, keep its secrets where they belong, and schedule the whole thing.**
@@ -198,7 +216,7 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 **Routines join the team.** A routine now runs as a fleet task: it appears on the Team board with a &#9200; badge, can hand off, and answers its own permission prompts &mdash; the owner's schedule is the approval, while chat orders still park for a person. Manage routines from the card, from chat (`bot: routines`, `bot: schedule reviewer every day at 09:00: &hellip;`, `bot: run <name>`) or the TUI. **The release is a chain**: a built-in `release` routine kicks off sbom &rarr; build &rarr; verify &rarr; **approval** &rarr; publish &rarr; surfaces, each step a bot with only the commands it needs, each handing to the next on its own. The publish step is on the policy's **never automatic** list &mdash; no rule and no schedule can grant it, only a person.
 
-**Team bundles.** Publish your team as a bundle: bots with prompts, routines, and the credentials it needs by name only &mdash; a value anywhere in a bundle is refused by the registry. Install a bundle with a dry-run plan first; missing credentials appear as **wanted** rows ready to add. 143 commands.
+**Team bundles.** Publish your team as a bundle: bots with prompts, routines, and the credentials it needs by name only &mdash; a value anywhere in a bundle is refused by the registry. Install a bundle with a dry-run plan first; missing credentials appear as **wanted** rows ready to add.
 
 *The hub never holds a secret it can open. Rendered artifacts are sanitised on the host and again on the hub; the preview tunnel binds to the loopback only and admits a granted identity only.*
 
@@ -214,7 +232,7 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 **Approvals by policy.** Order ceiling, who may decide, auto-approve for operators inside the workspace, per-path rules, and one-time decisions from the room &mdash; every policy decision audited with the rule that made it.
 
-**Templates, routines, honesty.** Create a bot from an installed agent or squad member with safe upgrades; `@bot run <name>` kicks a routine and its output lands in the room; a room reply shaped like tool output from a tool-less turn is replaced by a plain refusal. 143 commands.
+**Templates, routines, honesty.** Create a bot from an installed agent or squad member with safe upgrades; `@bot run <name>` kicks a routine and its output lands in the room; a room reply shaped like tool output from a tool-less turn is replaced by a plain refusal.
 
 *A bot admits its orchestrator only on a verified device; borrowing a bot across instances needs both attached to the same organisation.*
 
@@ -256,7 +274,7 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 **Use a secret without seeing it.** Credentials pasted into a session are detected, moved into the vault, and replaced with a handle the host resolves only when a tool actually runs &mdash; so Anvil can use a secret it never reads.
 
-The command registry is now **143 commands**, all discoverable and runnable from the web and mobile viewers, not just the terminal.
+Every command in the registry is now discoverable and runnable from the web and mobile viewers, not just the terminal.
 
 ## What's new in v2.2.28 &mdash; The Vivid Viewer
 
@@ -338,7 +356,7 @@ curl -fsSL https://anvilhub.culpur.net/install.sh | bash
 | **macOS Intel** | [`anvil-x86_64-apple-darwin`](https://github.com/culpur/anvil/releases/latest/download/anvil-x86_64-apple-darwin) |
 | **Linux x86_64** | [`anvil-x86_64-unknown-linux-gnu`](https://github.com/culpur/anvil/releases/latest/download/anvil-x86_64-unknown-linux-gnu) |
 | **Linux ARM64** | [`anvil-aarch64-unknown-linux-gnu`](https://github.com/culpur/anvil/releases/latest/download/anvil-aarch64-unknown-linux-gnu) |
-| **Windows x86_64** | [`anvil-x86_64-pc-windows-gnu.exe`](https://github.com/culpur/anvil/releases/latest/download/anvil-x86_64-pc-windows-gnu.exe) |
+| **Windows x86_64** | [`anvil-x86_64-pc-windows-msvc.exe`](https://github.com/culpur/anvil/releases/latest/download/anvil-x86_64-pc-windows-msvc.exe) |
 | **FreeBSD x86_64** | [`anvil-x86_64-unknown-freebsd`](https://github.com/culpur/anvil/releases/latest/download/anvil-x86_64-unknown-freebsd) |
 | **NetBSD x86_64** | [`anvil-x86_64-unknown-netbsd`](https://github.com/culpur/anvil/releases/latest/download/anvil-x86_64-unknown-netbsd) |
 
@@ -346,7 +364,7 @@ No account. No sign-in. Download, run, configure your providers.
 
 ---
 
-## 35 providers, one terminal
+## 36 providers, one terminal
 
 | Provider | Models | Auth |
 |----------|--------|------|
@@ -383,6 +401,7 @@ No account. No sign-in. Download, run, configure your providers.
 | **LMStudio** | local OpenAI-compatible server | Local &mdash; no key needed |
 | **Chutes** | OpenAI-compatible aggregator | API Key |
 | **MiniMax** | minimax-text, abab models | API Key |
+| **Apple Intelligence** *(preview)* | apple-on-device (macOS 26.4+, Apple silicon) | Local &mdash; needs the separate `anvil-apple-model` helper, not in the 2.3.0 downloads yet |
 
 Configure priority chains. Automatic failover when one hits a rate limit. Per-provider budgets. Cost tracking per session. Zero-cost local inference with Ollama or LMStudio. **No IDE spoofing, no scraped credentials.** Every provider implementation either uses a documented public API or identifies as Anvil honestly in headers.
 
@@ -408,7 +427,7 @@ anvil                               # Start interactive session
 
 ## Also in the box
 
-**143 slash commands** (including the `/cursor` command tree and `/memory clean` / `/cursor stream` / `anvil agents` cross-session monitor). **35 AI providers.** 45 built-in tools. MCP integration. Per-tab parallel inference. SSH tabs. Tool-call cards with Ctrl+O expand. Multi-tab sessions. Git integration. Code productivity dashboard. Session history search. 37-widget configurable status line with 16 presets. Vim keybindings. Focus view. File sandbox with permission modes. 7-language i18n. AnvilHub marketplace for skills, plugins, agents, and themes. Web UI with full configuration parity. First-run setup wizard. CC&rarr;Anvil migration (`anvil import claude-code`). anvil(1) manpage. All of it optional. None of it required.
+**201 slash commands** (including the `/cursor` command tree and `/memory clean` / `/cursor stream` / `anvil agents` cross-session monitor). **36 AI providers.** 558 built-in tools in fifteen domains. 763 built-in skills. MCP integration. Per-tab parallel inference. SSH tabs. Tool-call cards with Ctrl+O expand. Multi-tab sessions. Git integration. Code productivity dashboard. Session history search. 37-widget configurable status line with 16 presets. Vim keybindings. Focus view. File sandbox with permission modes. 7-language i18n. AnvilHub marketplace for skills, plugins, agents, and themes. Web UI with full configuration parity. First-run setup wizard. CC&rarr;Anvil migration (`anvil import claude-code`). anvil(1) manpage. All of it optional. None of it required.
 
 Feature list is in [the changelog below](#changelog) and [anvilhub.culpur.net/about](https://anvilhub.culpur.net/about). The feature list isn't the story. The freedom is.
 
@@ -436,6 +455,20 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 
 
 
+### v2.3.0 &mdash; December 2026
+
+**Anvil 2.3: Atlas &mdash; your AI Workbench, mapped.**
+
+- &#10003; **Tool Atlas** &mdash; 558 built-in tools in fifteen domains, per-turn routing hints, per-action read/write tiers, plain setup messages, code mode.
+- &#10003; **763 built-in skills** &mdash; each with output formatted for chat, coding and Compose; tool cards on every surface, terminal included.
+- &#10003; **Provider sync** &mdash; end to end encrypted between every Anvil on your AnvilHub account.
+- &#10003; **Anvil for Chrome 0.5.1** &mdash; in-tab chat, visible working frame and Stop button, the Anvil tab group, a home tab and a health card.
+- &#10003; **OSINT engine** &mdash; one-sentence investigations, identity resolution and print-ready dossiers.
+- &#10003; **Vault recovery key and encrypted daily backups** &mdash; restore anywhere with your 24 words.
+- &#10003; **Hosted Anvils (early access)** &mdash; encrypted so we cannot read them, failover with nothing lost; the private inference link is built in.
+- &#10003; **201 slash commands, 36 providers** &mdash; MCP server and connectors, menu-bar manager on Linux, BSD and Windows, `/import` from Claude exports, `/telemetry` health page, `anvil doctor --bundle`.
+- &#10003; **Usage summaries** &mdash; one daily, counts-only summary to Culpur, shown once on every surface and off with `/telemetry vendor off`.
+
 ### v2.2.33 &mdash; September 6, 2026
 
 **Canvas, Projects and the Vault: See What Your Crew Did.**
@@ -449,7 +482,7 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 - &#10003; **Routines as fleet tasks** &mdash; routines run on the Team board with a &#9200; badge, hand off, and answer their own prompts from the owner's schedule; managed from the card, chat verbs and the TUI.
 - &#10003; **The release is a chain** &mdash; a built-in `release` routine runs sbom &rarr; build &rarr; verify &rarr; approval &rarr; publish &rarr; surfaces, each step a bot with only the commands it needs; the publish step is never automatic and only a person can grant it.
 - &#10003; **Team bundles** &mdash; publish a team as a bundle with bots, routines and credentials by name only; a value anywhere in a bundle is refused by the registry, and installing shows a dry-run plan with wanted credentials.
-- &#10003; **Fixed** &mdash; a run with no workspace no longer executes in the daemon's state directory; daemon-hosted sessions resolve relative paths in the session's own directory; a one-shot run is no longer reported done at its first sentence; cross-signing pins the orchestrator with a real key query, `anvild identity check-device-keys` names a server/store mismatch and `repair-device-keys` fixes it without a reset; a second daemon on the same home can no longer start. 143 commands.
+- &#10003; **Fixed** &mdash; a run with no workspace no longer executes in the daemon's state directory; daemon-hosted sessions resolve relative paths in the session's own directory; a one-shot run is no longer reported done at its first sentence; cross-signing pins the orchestrator with a real key query, `anvild identity check-device-keys` names a server/store mismatch and `repair-device-keys` fixes it without a reset; a second daemon on the same home can no longer start.
 
 ### v2.2.32 &mdash; September 5, 2026
 
@@ -460,7 +493,7 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 - &#10003; **Assignment and hand-offs** &mdash; `do as <bot>:`, `ask <bot> to`, `/fleet &hellip; as <bot>`, routine `bot =`; bots hand work to siblings and the orchestrator reports the end of a chain; lendable bots serve other instances in the org.
 - &#10003; **Managed from chat, terminal and card** &mdash; `bot:` verbs with hub-decided authority, `/bot`, the instance card's Team editor, the Team board per instance and per organisation.
 - &#10003; **Approval policy** &mdash; order ceiling, deciders, auto-approve, per-path rules, chat decisions; every policy decision audited.
-- &#10003; **Templates and routines** &mdash; bots from installed agents and squad bundles with safe upgrades; `@bot run <name>` from the room; results land in the room without terminal noise. 143 commands.
+- &#10003; **Templates and routines** &mdash; bots from installed agents and squad bundles with safe upgrades; `@bot run <name>` from the room; results land in the room without terminal noise.
 
 ### v2.2.31 &mdash; September 3, 2026
 
@@ -484,7 +517,7 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 - &#10003; **Priced turns** &mdash; every turn priced against a live pricing registry and booked per seat; an unpriced turn reports its total as unknown, never as $0
 - &#10003; **Budget cap that refuses first** &mdash; the cap is enforced *before* the provider call, not reported after the spend
 - &#10003; **Use a secret without seeing it** &mdash; pasted credentials are detected, vaulted, and replaced with a handle the host resolves only at tool-run time; a loan supplies the label, never the value
-- &#10003; **143 commands** &mdash; the full registry is discoverable and runnable from the web and mobile viewers, not only the terminal
+- &#10003; **Every command** &mdash; the full registry is discoverable and runnable from the web and mobile viewers, not only the terminal
 
 ### v2.2.29 &mdash; July 25, 2026
 
@@ -795,7 +828,7 @@ v2.2.14 was tagged internally but never published as binaries due to a release-p
 
 - &#10003; `install.sh` (macOS/Linux) and `install.ps1` (Windows) with SHA256 verification from anvilhub.culpur.net with GitHub fallback &mdash; aborts on dual failure, no unverified binary ever lands
 - &#10003; `anvil upgrade`, `anvil --check`, `anvil --setup`, `anvil --uninstall` &mdash; full lifecycle from the binary itself
-- &#10003; Shell completions for bash, zsh, fish, and PowerShell &mdash; all 143 slash commands, subcommands, flags, provider and model names
+- &#10003; Shell completions for bash, zsh, fish, and PowerShell &mdash; every slash command, subcommand, flags, provider and model names
 - &#10003; First-run wizard: curated Ollama model menu &mdash; Llama 3.x, Qwen 3 / 2.5-Coder, Mistral Nemo, Gemma 3, Phi 4, Code Llama, Codestral, per-model confirmation
 - &#10003; TUI scrollback + text selection via Shift-drag pass-through to the terminal emulator
 - &#10003; Windows: correct `HOME` / `PATH` / `PATHEXT` handling, `.exe` on respawn, cmd.exe-aware install detection
