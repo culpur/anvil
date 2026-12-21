@@ -6,10 +6,10 @@
 
 ### One AI. Every model. Yours.
 
-[![Version](https://img.shields.io/badge/version-2.3.0-0FBCFF?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
+[![Version](https://img.shields.io/badge/version-2.3.1-0FBCFF?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
 [![Platform](https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows%20%7C%20BSD-lightgrey?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
 [![36 AI Providers](https://img.shields.io/badge/36%20AI%20Providers-00D084?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
-[![201 Commands](https://img.shields.io/badge/201%20Commands-c77dff?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
+[![202 Commands](https://img.shields.io/badge/202%20Commands-c77dff?style=for-the-badge&labelColor=0a0f1e)](https://github.com/culpur/anvil/releases/latest)
 [![License](https://img.shields.io/badge/proprietary-1e293b?style=for-the-badge&labelColor=0a0f1e)](LICENSE)
 
 **Ask more than one model. Watch what it spends. Let it use secrets it never sees.**<br>
@@ -26,7 +26,7 @@
 
 Anvil is a terminal-native AI workbench that treats **models as interchangeable parts you own**, not as a service you rent.
 
-Most assistants give you one model behind one vendor's pipe. Anvil gives you **36 providers**, **558 built-in tools**, **763 built-in skills**, a **201-command** surface, and the machinery to make several models argue with each other, to price every turn before you spend it, and to hand a credential to a tool without ever showing it to the model.
+Most assistants give you one model behind one vendor's pipe. Anvil gives you **36 providers**, **558 built-in tools**, **763 built-in skills**, a **202-command** surface, and the machinery to make several models argue with each other, to price every turn before you spend it, and to hand a credential to a tool without ever showing it to the model.
 
 It runs as a single binary on **seven platforms**, needs no account, and never sends your prompts, files or secrets anywhere you did not point it. Once a day it sends Culpur a small usage summary (counts and ranges only, under a rotating random id); `/telemetry vendor show` prints the next one and `/telemetry vendor off` stops it. Point it at cloud APIs with your own keys, or at a local Ollama and never leave the machine.
 
@@ -183,6 +183,20 @@ Or run `/local-control` and get the identical console bound to loopback — no r
 
 
 ---
+
+## What's new in v2.3.1 &mdash; Atlas, tightened
+
+**The Apple Intelligence helper ships.** `anvil-apple-model` is now part of every release: on Apple silicon with macOS 26.4 or later the installer downloads it, checks its SHA-256 and puts it next to `anvil`, and Homebrew installs it on Apple silicon Macs. It runs Apple's on-device model on your Mac.
+
+**Provider sync, end to end.** A new Anvil no longer refuses its own introduction when it checks in before the Anvil that introduced it, a settled group writes nothing, and `anvild sync now` runs a pass on demand. The legacy and full viewers gain **Settings &rsaquo; Providers &rsaquo; Provider sync**: state, members, on and off, items kept on this Anvil only, and sign-in suggestions.
+
+**No false sign-in banner.** Anvil re-sends its sign-in health every 30 minutes while its monitor is running, so a healthy Anvil stops showing AnvilHub's "hasn't reported recently" banner, and a stopped monitor still raises it.
+
+**Matrix bots keep their keys.** Every bot keeps a server-side backup of its room keys (the recovery key stays in your Anvil's vault, never on AnvilHub), and team bots are invited with the room's history.
+
+**`anvil upgrade` and `--help` behave.** `anvil upgrade --help` and `--check` change nothing; an upgrade installs by an atomic rename and restarts a running daemon at the end of its turn. `--help` after an unknown word is "unknown command", never an agent turn.
+
+**Smaller, and reproducible.** The OCR models are downloaded once on first use and hash-checked (`anvil models import <folder>` for offline machines, `/models` inside Anvil), translations are compressed data, and every platform is built as one codegen unit: Apple Silicon **198 MB** (was 268), Intel Mac **227 MB** (was 290), Windows **289 MB** (was 354), Linux x86_64 about 19 MB smaller. Two builds of one commit no longer differ by build date or build path. Full notes: [the v2.3.1 release](https://github.com/culpur/anvil/releases/tag/v2.3.1).
 
 ## What's new in v2.3.0 &mdash; Anvil 2.3: Atlas, your AI Workbench, mapped
 
@@ -401,7 +415,7 @@ No account. No sign-in. Download, run, configure your providers.
 | **LMStudio** | local OpenAI-compatible server | Local &mdash; no key needed |
 | **Chutes** | OpenAI-compatible aggregator | API Key |
 | **MiniMax** | minimax-text, abab models | API Key |
-| **Apple Intelligence** *(preview)* | apple-on-device (macOS 26.4+, Apple silicon) | Local &mdash; needs the separate `anvil-apple-model` helper, not in the 2.3.0 downloads yet |
+| **Apple Intelligence** | apple-on-device (macOS 26.4+, Apple silicon) | Local &mdash; the `anvil-apple-model` helper is installed by `install.sh` and Homebrew |
 
 Configure priority chains. Automatic failover when one hits a rate limit. Per-provider budgets. Cost tracking per session. Zero-cost local inference with Ollama or LMStudio. **No IDE spoofing, no scraped credentials.** Every provider implementation either uses a documented public API or identifies as Anvil honestly in headers.
 
@@ -427,7 +441,7 @@ anvil                               # Start interactive session
 
 ## Also in the box
 
-**201 slash commands** (including the `/cursor` command tree and `/memory clean` / `/cursor stream` / `anvil agents` cross-session monitor). **36 AI providers.** 558 built-in tools in fifteen domains. 763 built-in skills. MCP integration. Per-tab parallel inference. SSH tabs. Tool-call cards with Ctrl+O expand. Multi-tab sessions. Git integration. Code productivity dashboard. Session history search. 37-widget configurable status line with 16 presets. Vim keybindings. Focus view. File sandbox with permission modes. 7-language i18n. AnvilHub marketplace for skills, plugins, agents, and themes. Web UI with full configuration parity. First-run setup wizard. CC&rarr;Anvil migration (`anvil import claude-code`). anvil(1) manpage. All of it optional. None of it required.
+**202 slash commands** (including the `/cursor` command tree and `/memory clean` / `/cursor stream` / `anvil agents` cross-session monitor). **36 AI providers.** 558 built-in tools in fifteen domains. 763 built-in skills. MCP integration. Per-tab parallel inference. SSH tabs. Tool-call cards with Ctrl+O expand. Multi-tab sessions. Git integration. Code productivity dashboard. Session history search. 37-widget configurable status line with 16 presets. Vim keybindings. Focus view. File sandbox with permission modes. 7-language i18n. AnvilHub marketplace for skills, plugins, agents, and themes. Web UI with full configuration parity. First-run setup wizard. CC&rarr;Anvil migration (`anvil import claude-code`). anvil(1) manpage. All of it optional. None of it required.
 
 Feature list is in [the changelog below](#changelog) and [anvilhub.culpur.net/about](https://anvilhub.culpur.net/about). The feature list isn't the story. The freedom is.
 
@@ -454,6 +468,19 @@ Copyright (c) 2024-2026 Culpur Defense Inc. All rights reserved.
 
 
 
+
+### v2.3.1 &mdash; December 2026
+
+**Atlas, tightened.**
+
+- &#10003; **Apple Intelligence helper shipped** &mdash; `anvil-apple-model` in every release, installed by `install.sh` and Homebrew on Apple silicon (macOS 26.4+).
+- &#10003; **Provider sync end to end** &mdash; introductions that complete, a settled group that writes nothing, `anvild sync now|id`, and Settings &rsaquo; Providers in the viewers.
+- &#10003; **Sign-in health heartbeat** &mdash; no false "hasn't reported" banner for a healthy Anvil.
+- &#10003; **Matrix key backup** &mdash; server-side room-key backup for every bot, history on invite.
+- &#10003; **`anvil upgrade`** &mdash; `--help`/`--check`, atomic rename, daemon restart at the turn boundary; `--help` and unknown commands never become a prompt.
+- &#10003; **OCR models on first use** &mdash; downloaded once and hash-checked, `anvil models import` and `/models` for offline machines; macOS and Windows binaries 63&ndash;70 MB smaller, Linux x86_64 about 19 MB.
+- &#10003; **Reproducible builds** &mdash; commit-day build date, no build paths in the binary.
+- &#10003; **202 slash commands, 36 providers, 558 tools, 763 skills** &mdash; `/models` is new.
 
 ### v2.3.0 &mdash; December 2026
 
